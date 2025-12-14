@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Succès yo-kai watch 3</title>
+<style>
+body {
+  margin:0;
+  font-family:"Segoe UI",sans-serif;
+  background: linear-gradient(135deg,#74ebd5,#ACB6E5);
+  color:#333;
+  overflow-x:hidden;
+}
+header{
+  text-align:center;
+  padding:20px;
+  background:#3f51b5;
+  color:white;
+  box-shadow:0 4px 8px rgba(0,0,0,0.2);
+  position:relative;
+}
+h1{
+  margin:0;
+  font-size:2em;
+  text-shadow:1px 1px 2px #333;
+}
+
+/* Profil */
+#profileCircle{
+  width:60px;
+  height:60px;
+  border-radius:50%;
+  background:#ff5722;
+  position:fixed;
+  top:15px;
+  left:15px;
+  cursor:pointer;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-weight:bold;
+  color:white;
+  transition:0.3s, transform 0.2s;
+}
+#profileCircle:hover{transform:scale(1.1);box-shadow:0 4px 8px rgba(0,0,0,0.3);}
+#profileName{
+  position:fixed;
+  top:25px;
+  left:85px;
+  font-weight:bold;
+  color:#fff;
+  font-size:1.1em;
+}
+
+/* Progression */
+.progress-text{text-align:center;margin-top:10px;font-weight:bold;color:white;}
+.progress-bar{
+  height:22px;
+  background:rgba(255,255,255,0.3);
+  border-radius:12px;
+  overflow:hidden;
+  box-shadow:inset 0 2px 4px rgba(0,0,0,0.2);
+}
+.progress{
+  height:100%;
+  width:0%;
+  background:linear-gradient(90deg,#ff5722,#ff9800);
+  transition:.5s;
+  border-radius:12px;
+}
+
+/* Catégories */
+#categories{max-width:850px;margin:20px auto;display:flex;gap:15px;flex-wrap:wrap;}
+.category{
+  flex:1;
+  min-width:200px;
+  padding:18px;
+  border-radius:12px;
+  cursor:pointer;
+  font-weight:bold;
+  background:linear-gradient(120deg,#2196f3,#21cbf3);
+  color:#fff;
+  text-align:center;
+  box-shadow:0 6px 10px rgba(0,0,0,0.2);
+  transition:0.3s, transform 0.2s;
+}
+.category:hover{
+  transform:scale(1.05);
+  box-shadow:0 8px 15px rgba(0,0,0,0.3);
+}
+
+/* Liste de succès */
+.success-list{
+  max-width:850px;
+  margin:20px auto;
+  display:none;
+}
+.success{
+  background:#ffffffaa;
+  padding:14px;
+  border-radius:12px;
+  margin-bottom:10px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  box-shadow:0 4px 8px rgba(0,0,0,0.2);
+  transition:0.3s, transform 0.2s;
+}
+.success:hover{
+  transform:scale(1.02);
+  box-shadow:0 6px 12px rgba(0,0,0,0.3);
+}
+.success-info{max-width:70%}
+.success-title{font-weight:bold;font-size:1.1em;color:#ff5722}
+.success-desc{font-size:13px;opacity:.85;color:#333}
+
+/* Boutons */
+.btn{
+  padding:7px 14px;
+  border-radius:8px;
+  border:none;
+  background:#29b6f6;
+  font-weight:bold;
+  cursor:pointer;
+  color:white;
+  transition:0.2s, transform 0.2s;
+}
+.btn:hover{filter:brightness(1.2);transform:scale(1.05);}
+.btn.valid{background:#66bb6a;color:white;transform:scale(1.05);}
+.back{
+  background:#ff7043;
+  margin-bottom:12px;
+  transition:0.2s, transform 0.2s;
+}
+.back:hover{filter:brightness(1.2);transform:scale(1.05);}
+
+/* Modal Profil */
+#profileModal{
+  display:none;
+  position:fixed;
+  z-index:10;
+  left:0;top:0;width:100%;height:100%;
+  background:rgba(0,0,0,0.6);
+}
+#profileModalContent{
+  background:#fff;
+  border-radius:12px;
+  padding:20px;
+  max-width:400px;
+  margin:100px auto;
+  position:relative;
+}
+#profileModalContent h2{text-align:center;margin-top:0;}
+#profileModalContent input,#profileModalContent textarea{width:100%;margin:5px 0;padding:8px;border-radius:6px;border:1px solid #ccc;}
+#profileModalContent button{margin-top:10px;padding:10px;border:none;border-radius:8px;background:#3f51b5;color:white;font-weight:bold;cursor:pointer;width:100%;}
+#profileModalContent button:hover{background:#303f9f;}
+
+/* Crédits et YouTube */
+footer{
+  text-align:right;
+  margin-top:40px;
+  padding:15px;
+  color:#fff;
+  font-weight:bold;
+  position:fixed;
+  bottom:10px;
+  right:10px;
+}
+footer a{color:#fff;text-decoration:none;display:inline-flex;align-items:center;}
+footer img{width:24px;height:24px;margin-left:8px;}
+</style>
+</head>
+<body>
+
+<header>
+  <div id="profileCircle">👤</div>
+  <div id="profileName"></div>
+  <h1>Succès yo-kai watch 3</h1>
+</header>
+
+<div id="profileModal">
+  <div id="profileModalContent">
+    <h2>Créer votre profil</h2>
+    <input type="text" id="pseudo" placeholder="Pseudo">
+    <input type="text" id="ambition" placeholder="Ambition">
+    <textarea id="description" placeholder="Description"></textarea>
+    <input type="file" id="avatarInput" accept="image/*">
+    <button id="saveProfile">Sauvegarder</button>
+  </div>
+</div>
+
+<div class="progress-text" id="progressText"></div>
+<div class="progress-bar"><div class="progress" id="progressBar"></div></div>
+
+<div id="categories"></div>
+<div class="success-list" id="successList"></div>
+
+<footer>
+  <div id="credits">
+    <span>Crédits : Shiray</span>
+    <a href="https://youtube.com/@shiray_?si=-7J987xlaG7MKMrY" target="_blank">
+      <img src="https://upload.wikimedia.org/wikipedia/commons/0/09/YouTube_full-color_icon_%282017%29.svg">
+    </a>
+  </div>
+</footer>
+
+<script>
+/* ===================== Données ===================== */
+const successList=[
+  /* ================= Histoire ================= */
+  {t:"Ami pour la vie", d:"Obtenir jibanyan", c:"Histoire"},
+  {t:"Des ovnis ??", d:"Obtenir la Yovni-watch", c:"Histoire"},
+  {t:"Heureux chanceux", d:"Tournez la manivelle du bingo-kai", c:"Histoire"},
+  {t:"Un tas de déchets", d:"Battre Fratacteur", c:"Histoire"},
+  {t:"Au feu !", d:"Obtenir Feulion", c:"Histoire"},
+  {t:"Une nuit.. mouvem'hanté..", d:"Gagnez la Zombinight", c:"Histoire"},
+  {t:"Mauvais gamin !", d:"Sortir indem de la Terr'heur", c:"Histoire"},
+  {t:"Souvenir facheux", d:"Mettez à terre thibonimenteur", c:"Histoire"},
+  {t:"Le bras droit", d:"Battez l'agent Rixe", c:"Histoire"},
+  {t:"Un aventurier digne de ce nom", d:"Empruntez le radeau pour la première fois", c:"Histoire"},
+  {t:"Le nouveau Hamelin..", d:"Battez Minustrel", c:"Histoire"},
+  {t:"Un miroir étrange", d:"Se téléporter avec Télémir", c:"Histoire"},
+  {t:"Godzilla ???", d:"Yo-kaiju à terre", c:"Histoire"},
+  {t:"Une rencontre mouvementé", d:"Battez Yopple-bot", c:"Histoire"},
+  {t:"Dodo, colado", d:"Battez Dodorothée", c:"Histoire"},
+  {t:"De retour", d:"Rebattez Agent Rixe", c:"Histoire"},
+  {t:"Un dernier morceau ?", d:"Faites ravalés les bâtons à King keskler", c:"Histoire"},
+  {t:"Aquisition", d:"Terminez tous les niveaux de la tour Morleon", c:"Histoire"},
+  {t:"Une dernière pour la route ?", d:"Finissez-en avec Agent Rixe", c:"Histoire"},
+  {t:"Un rève de courte durée", d:"Envoyer don Spiration au tapis", c:"Histoire"},
+  {t:"Terminez l'histoire principal", d:"", c:"Histoire"},
+
+  /* ================= Exploit ================= */
+  {t:"Un début prometteur", d:"Devenez ami avec 50 yo-kai", c:"Exploit"},
+  {t:"Fanatique des yo-kai", d:"Devenez ami avec 150 yo-kai", c:"Exploit"},
+  {t:"Chasseur à temps pleins", d:"Devenez ami avec 300 yo-kai", c:"Exploit"},
+  {t:"Tous le monde vous aime ?", d:"Devenez ami avec 500 yo-kai", c:"Exploit"},
+  {t:"Maître de yo-kai watch", d:"Devenez ami  avec 752 yo-kai", c:"Exploit"},
+  {t:"Perle rare", d:"Obtenez Pandanoko/scantinoko", c:"Exploit"},
+  {t:"Scoot Américain", d:"Terminez 50% des quêtes de Nathan", c:"Exploit"},
+  {t:"Scoot à la Granval", d:"Terminez 50% des quêtes de Nathan", c:"Exploit"},
+  {t:"On vous doit quelques choses ?", d:"Terminez toutes les quêtes disponible", c:"Exploit"},
+  {t:"Passage de niveau", d:"Faites évolué votre yo-kai", c:"Exploit"},
+  {t:"Fuuuuusion", d:"Fusionnez un Yo-kai", c:"Exploit"},
+  {t:"Entomologistes né", d:"Capturez 50 espèce d'insectes", c:"Exploit"},
+  {t:"Doux Pécheur", d:"Péchez 50 poissons", c:"Exploit"},
+  {t:"Chasseur de fantômes", d:"Trouvez tous les yo-kai planqués", c:"Exploit"},
+  {t:"Blaster à votre services", d:"Commencez une mission blaster", c:"Exploit"},
+  {t:"Pro du blaster", d:"Battez don Spiration", c:"Exploit"},
+  {t:"Coach Antonic vous respectes", d:"Atteignez le niv 100 de Blaster", c:"Exploit"},
+  {t:"Pro de la manivelle", d:"Utilisez le bingo Kai et obtenez un rang S", c:"Exploit"},
+  {t:"Watch parfaite", d:"Rang S débloquez", c:"Exploit"},
+  {t:"Mangeur de cervelle", d:"Finissez la Terr'heur une bonne fois pour toute", c:"Exploit"},
+  {t:"Mal de cœur", d:"Obtenez l'hélicoptère", c:"Exploit"},
+  {t:"Fin connaisseur des noms", d:"Trouvez tous les tabloblablas", c:"Exploit"},
+  {t:"Chasseur de trésors", d:"Trouvez votre premier trésor", c:"Exploit"},
+  {t:"On tourne en rond", d:"Complétez 10 cercles d'amis yo-kai", c:"Exploit"},
+  {t:"La fin est proche", d:"Battez l'étage 9 de la tour Karmagister", c:"Exploit"},
+  {t:"Une fin heureuse", d:"Battez Karmagister", c:"Exploit"},
+  {t:"Un certain Créateur", d:"Battez Domniscian 2.0", c:"Exploit"},
+  {t:"Ville du bonheur", d:"Découvrez Ourcival", c:"Exploit"},
+  {t:"La pèche en option", d:"Découvrez San Fantastico", c:"Exploit"},
+  {t:"Des combats sans fin", d:"Finissez toutes les rués de boss", c:"Exploit"},
+  {t:"Objectivement le meilleur", d:"Terminez 10 combats à objectifs", c:"Exploit"},
+  {t:"Maîtres des portails", d:"Battez le boss final", c:"Exploit"},
+  {t:"Glouton dans l'âme", d:"Finissez tous les jeux de nourritures", c:"Exploit"},
+  {t:"Travailleur forcé", d:"Validés 752 montres dans le siège Yopple", c:"Exploit"},
+  {t:"Quel enfer..", d:"Atteignez le niv 99 de n'importe quel yo-kai", c:"Exploit"},
+  {t:"Adieu mon pote", d:"Relâchez un yo-kai niv80+", c:"Exploit"},
+  {t:"Futur star", d:"Mettez un but avec une canette", c:"Exploit"},
+  {t:"Nathan à son paroxysmes", d:"Faites danser Nathan dans le monde des rêves en mode difficile", c:"Exploit"},
+  {t:"Originyan vous remercie", d:"Trouver 80+ parties de originyan", c:"Exploit"},
+  {t:"Surprises", d:"Battez zomgralos", c:"Exploit"},
+  {t:"Finis la délinquance", d:"Arrêtez Marmonneur en série", c:"Exploit"},
+  {t:"Coach Antonic bouche bé", d:"Battez Ult. Nyanmurai", c:"Exploit"},
+  {t:"Une divinité sans précédent", d:"Enma funèbre/solaire ou infini devient votre ami", c:"Exploit"},
+  {t:"Plus personne ne vous résiste", d:"Battez tous les boss disponible", c:"Exploit"},
+  {t:"Piou-piou", d:"Aidez les canards à retrouvez leur mère", c:"Exploit"},
+  {t:"Mamie devant", d:"Aidez la mamie", c:"Exploit"},
+  {t:"Ne jamais accepter les cadeaux des inconnus", d:"Ouvrez la boîte rouge", c:"Exploit"},
+  {t:"Un p'tit tour", d:"Atteignez Odyssenyan", c:"Exploit"},
+  {t:"Casse tous", d:"Obtenez toutes les variables de la foreuse", c:"Exploit"},
+  {t:"Musicomane", d:"Débloquez toutes les musiques", c:"Exploit"},
+  {t:"Devenez viral", d:"Créez votre profil dans l'onglet contact", c:"Exploit"},
+
+  /* ================= Cauchemardent ================= */
+  {t:"Tu peux dorénavant faire le tour de France", d:"Faire un temps de 50s ou moins dans les Hauts de Granval", c:"Cauchemardent"},
+  {t:"Danseur classe", d:"Terminez tous les épreuves de dance en difficile", c:"Cauchemardent"},
+  {t:"Pro du combat", d:"Atteignez le rang or au centre sportif", c:"Cauchemardent"},
+  {t:"Finir les 48 étages du palais Enma", d:"", c:"Cauchemardent"},
+  {t:"Terminez en beauté", d:"Parlez à Katie pour la dernière fois", c:"Cauchemardent"},
+];
+
+/* ===================== Script ===================== */
+const TOTAL=successList.length;
+let validated=JSON.parse(localStorage.getItem("validatedSuccess"))||[];
+
+/* Profil */
+const profileCircle=document.getElementById("profileCircle");
+const profileName=document.getElementById("profileName");
+const profileModal=document.getElementById("profileModal");
+const saveProfile=document.getElementById("saveProfile");
+const pseudoInput=document.getElementById("pseudo");
+const ambitionInput=document.getElementById("ambition");
+const descInput=document.getElementById("description");
+const avatarInput=document.getElementById("avatarInput");
+
+function openProfileModal(){
+  const profile=JSON.parse(localStorage.getItem("profileData"));
+  if(profile){
+    pseudoInput.value=profile.pseudo||"";
+    ambitionInput.value=profile.ambition||"";
+    descInput.value=profile.desc||"";
+  }
+  profileModal.style.display="block";
+}
+profileCircle.onclick=openProfileModal;
+
+saveProfile.onclick=function(){
+  const profileData={
+    pseudo:pseudoInput.value,
+    ambition:ambitionInput.value,
+    desc:descInput.value
+  };
+  if(avatarInput.files[0]){
+    const reader=new FileReader();
+    reader.onload=function(e){
+      profileData.avatar=e.target.result;
+      localStorage.setItem("profileData",JSON.stringify(profileData));
+      updateProfileDisplay(profileData);
+      profileModal.style.display="none";
+    }
+    reader.readAsDataURL(avatarInput.files[0]);
+  }else{
+    localStorage.setItem("profileData",JSON.stringify(profileData));
+    updateProfileDisplay(profileData);
+    profileModal.style.display="none";
+  }
+}
+
+function updateProfileDisplay(profile){
+  profileCircle.innerHTML=profile.avatar?`<img src="${profile.avatar}" style="width:60px;height:60px;border-radius:50%;">`:"👤";
+  profileName.textContent=profile.pseudo||"";
+}
+
+const savedProfile=JSON.parse(localStorage.getItem("profileData"));
+if(savedProfile)updateProfileDisplay(savedProfile);
+
+/* Catégories */
+const categories=[...new Set(successList.map(s=>s.c))];
+const categoriesDiv=document.getElementById("categories");
+const successContainer=document.getElementById("successList");
+
+categories.forEach(cat=>{
+  const div=document.createElement("div");
+  div.textContent=cat;
+  div.className="category";
+  div.onclick=()=>showCategory(cat);
+  categoriesDiv.appendChild(div);
+});
+
+/* Afficher succès */
+function showCategory(cat){
+  successContainer.innerHTML="";
+  successContainer.style.display="block";
+  successList.filter(s=>s.c===cat).forEach((s,i)=>{
+    const div=document.createElement("div");
+    div.className="success";
+    const info=document.createElement("div");
+    info.className="success-info";
+    info.innerHTML=`<div class="success-title">${s.t}</div><div class="success-desc">${s.d}</div>`;
+    const btn=document.createElement("button");
+    btn.className="btn";
+    btn.textContent=validated.includes(i)?"Validé":"Valider";
+    btn.onclick=function(e){
+      e.preventDefault();
+      if(!validated.includes(i))validated.push(i);
+      else validated=validated.filter(x=>x!==i);
+      localStorage.setItem("validatedSuccess",JSON.stringify(validated));
+      updateProgress();
+      updateSuccessButtons();
+    }
+    div.appendChild(info);
+    div.appendChild(btn);
+    successContainer.appendChild(div);
+  });
+  updateSuccessButtons();
+}
+
+/* Progression */
+function updateProgress(){
+  const p=validated.length/TOTAL*100;
+  document.getElementById("progressBar").style.width=p+"%";
+  document.getElementById("progressText").textContent=`${validated.length}/${TOTAL} succès validés`;
+}
+function updateSuccessButtons(){
+  document.querySelectorAll(".success").forEach((div,i)=>{
+    const sIndex=successList.findIndex(s=>s.t===div.querySelector(".success-title").textContent);
+    const btn=div.querySelector(".btn");
+    if(validated.includes(sIndex)){btn.textContent="Validé";btn.classList.add("valid");}
+    else{btn.textContent="Valider";btn.classList.remove("valid");}
+  });
+}
+
+updateProgress();
+</script>
+
+</body>
+</html>
